@@ -1,3 +1,4 @@
+
 from django.contrib.auth.models import User
 from django.contrib.auth import login, authenticate, logout
 from django.http import JsonResponse
@@ -121,6 +122,7 @@ def registration(request):
         "userName": username,
         "status": "Authenticated"
     })
+
 
 
 def get_cars(request):
