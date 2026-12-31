@@ -1,4 +1,3 @@
-
 from .restapis import get_request, analyze_review_sentiments, post_review
 from .models import CarMake, CarModel
 from .populate import initiate
@@ -115,18 +114,18 @@ def get_dealer_details(request, dealer_id):
 
 # Add review
 def add_review(request):
-    if not request.user.is_anonymous:
+    if request.user.is_anonymous == False:
         data = json.loads(request.body)
 
         try:
-            post_review(data)
+            response = post_review(data)
 
             return JsonResponse({
                 "status": 200
             })
 
         except Exception as e:
-            logger.error("Error posting review: %s", e)
+            print("Error posting review:", e)
 
             return JsonResponse({
                 "status": 401,
@@ -189,6 +188,10 @@ def get_cars(request):
             "CarModel": car_model.name,
             "CarMake": car_model.car_make.name
         })
+
+    return JsonResponse({
+        "CarModels": cars
+    })
 
     return JsonResponse({
         "CarModels": cars
