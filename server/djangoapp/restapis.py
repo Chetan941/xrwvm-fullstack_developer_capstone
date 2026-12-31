@@ -1,4 +1,3 @@
-
 # Uncomment the imports below before you add the function code
 import requests
 import os
@@ -22,9 +21,11 @@ def get_request(endpoint, **kwargs):
 
     print("GET from {} ".format(request_url))
     try:
+        # Call get method of requests library with URL and parameters
         response = requests.get(request_url)
         return response.json()
     except:
+        # If any error occurs
         print("Network exception occurred")
 
 def analyze_review_sentiments(text):
@@ -32,19 +33,26 @@ def analyze_review_sentiments(text):
 
     try:
         response = requests.get(request_url)
-        print("Sentiment URL:", request_url)
-        print("Sentiment response:", response.status_code)
-        print("Sentiment body:", response.text)
 
+        print("Sentiment URL:", request_url)
+        print("Status code:", response.status_code)
+        print("Response body:", response.text)
+
+        response.raise_for_status()
         return response.json()
 
     except Exception as err:
-        print(f"Unexpected {err=}, {type(err)=}")
-        print("Network exception occurred")
+        print("Sentiment analyzer error:", err)
         return None
 
-        
 def post_review(data_dict):
+    request_url = backend_url+"/insert_review"
+    try:
+        response = requests.post(request_url,json=data_dict)
+        print(response.json())
+        return response.json()
+    except:
+        print("Network exception occurred")
     request_url = backend_url+"/insert_review"
     try:
         response = requests.post(request_url,json=data_dict)
