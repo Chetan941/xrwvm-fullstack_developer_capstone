@@ -115,18 +115,18 @@ def get_dealer_details(request, dealer_id):
 
 # Add review
 def add_review(request):
-    if request.user.is_anonymous == False:
+    if not request.user.is_anonymous:
         data = json.loads(request.body)
 
         try:
-            response = post_review(data)
+            post_review(data)
 
             return JsonResponse({
                 "status": 200
             })
 
         except Exception as e:
-            print("Error posting review:", e)
+            logger.error("Error posting review: %s", e)
 
             return JsonResponse({
                 "status": 401,
